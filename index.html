@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Amanda's Space ♡ — o cantinho da Amanda na internet: tecnologia, livros, música, jogos, doramas e animes.">
+    <meta name="theme-color" content="#b79ae0">
+
+    <title>Amanda's Space ♡ | Meu cantinho na internet</title>
+
+    <!-- Ícone da aba do navegador (um coração, embutido no próprio código: não precisa de arquivo) -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%99%A1%3C/text%3E%3C/svg%3E">
+
+    <!-- Fontes do Google Fonts: Playfair Display (títulos), DM Sans (texto), DM Mono (etiquetas).
+         No CSS (Etapa 3) vou definir fontes alternativas caso elas não carreguem. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700;1,900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<!--
+=====================================================================
+  COMO LER ESTE ARQUIVO
+
+  1) DECORAÇÕES: todo enfeite (fita, borboleta, estrela, laço, CD...)
+     é um <span class="deco deco--nome" aria-hidden="true"></span>.
+     Ele fica VAZIO no HTML, e o desenho é feito no CSS/SVG (Etapa 3).
+     Vantagens: o HTML fica limpo, leitores de tela ignoram os enfeites
+     (aria-hidden) e você troca o visual sem mexer no HTML.
+
+     Decorações usadas: deco--tape (fita adesiva), deco--butterfly,
+     deco--bow, deco--star, deco--heart, deco--sparkle, deco--cd,
+     deco--flower, deco--stamp, deco--chrome-heart.
+     Modificadores de cor: --pink, --blue, --yellow, --lilac.
+
+  2) JANELINHAS: o bloco ".gel-window" é a "janela-conceito" em gel
+     (barra de título + corpo). Aparece em 5 lugares.
+
+  3) FOLHAS: o bloco ".sheet" é uma "folha colada" no scrapbook.
+     Cada seção principal tem uma folha de tipo diferente.
+=====================================================================
+-->
+
+<body>
+
+    <!-- Link para quem navega pelo teclado pular direto ao conteúdo -->
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+
+    <!-- ============ FAIXAS DO TOPO ============ -->
+
+    <!-- Renda decorativa -->
+    <div class="lace" aria-hidden="true"></div>
+
+    <!-- Ticker: faixa de texto que desliza devagar (o texto aparece 2x para o loop ficar contínuo) -->
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+            <span>✧ welcome to my little corner of the internet ✧ made with love ✧ this is my little space ✧ online ✧</span>
+            <span>✧ welcome to my little corner of the internet ✧ made with love ✧ this is my little space ✧ online ✧</span>
+        </div>
+    </div>
+
+
+    <!-- ============ CABEÇALHO ============ -->
+
+    <header class="site-header" id="topo">
+
+        <div class="banner">
+
+            <!-- Enfeites do banner (posições definidas no CSS) -->
+            <span class="deco deco--cd" aria-hidden="true"></span>
+            <span class="deco deco--butterfly" aria-hidden="true"></span>
+            <span class="deco deco--star deco--lilac" aria-hidden="true"></span>
+            <span class="deco deco--bow" aria-hidden="true"></span>
+            <span class="deco deco--chrome-heart" aria-hidden="true"></span>
+            <span class="deco deco--sparkle deco--s1" aria-hidden="true"></span>
+            <span class="deco deco--sparkle deco--s2" aria-hidden="true"></span>
+            <span class="deco deco--sparkle deco--s3" aria-hidden="true"></span>
+
+            <p class="banner__welcome">welcome ✧ my little corner</p>
+
+            <!-- Título em letras-adesivo: cada palavra é um span para eu poder dar cor/inclinação diferente -->
+            <h1 class="logo">
+                <span class="logo__word logo__word--one">Amanda's</span>
+                <span class="logo__word logo__word--two">Space</span>
+                <span class="logo__heart" aria-hidden="true">♡</span>
+            </h1>
+
+            <p class="banner__tagline">Bem-vindo(a) ao meu cantinho na internet</p>
+
+            <p class="status-pill">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                online
+            </p>
+
+            <!-- Mascote original: borboleta lilás -->
+            <span class="mascot" aria-hidden="true"></span>
+
+        </div>
+
+
+        <!-- Menu: abas arqueadas glossy.
+             A classe "is-active" e o aria-current marcam a seção atual
+             (o JavaScript da Etapa 4 vai trocar isso conforme você rola a página). -->
+        <nav class="main-nav" aria-label="Navegação principal">
+            <ul class="main-nav__list">
+                <li><a class="nav-tab is-active" href="#inicio" aria-current="true">
+                    <span class="nav-tab__icon nav-tab__icon--heart" aria-hidden="true"></span>
+                    <span class="nav-tab__label">Início</span></a></li>
+                <li><a class="nav-tab" href="#sobre">
+                    <span class="nav-tab__icon nav-tab__icon--star" aria-hidden="true"></span>
+                    <span class="nav-tab__label">Sobre mim</span></a></li>
+                <li><a class="nav-tab" href="#trajetoria">
+                    <span class="nav-tab__icon nav-tab__icon--notebook" aria-hidden="true"></span>
+                    <span class="nav-tab__label">Minha trajetória</span></a></li>
+                <li><a class="nav-tab" href="#universo">
+                    <span class="nav-tab__icon nav-tab__icon--butterfly" aria-hidden="true"></span>
+                    <span class="nav-tab__label">Meu universo</span></a></li>
+                <li><a class="nav-tab" href="#contato">
+                    <span class="nav-tab__icon nav-tab__icon--mail" aria-hidden="true"></span>
+                    <span class="nav-tab__label">Contato</span></a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- ============ ÁREA PRINCIPAL EM TRÊS ZONAS ============
+         Esquerda (perfil) | Centro (folhas) | Direita (widgets)
+         A ordem no HTML é a ordem de leitura. Pelo CSS eu reorganizo no celular. -->
+
+    <div class="page-grid">
+
+
+        <!-- ============ ZONA ESQUERDA: PERFIL ============ -->
+
+        <aside class="col col--left" aria-label="Perfil da Amanda">
+
+            <!-- Janelinha 1: foto de perfil -->
+            <section class="gel-window gel-window--photo" aria-label="Foto de perfil">
+                <div class="gel-window__bar">
+                    <p class="gel-window__title">amanda.jpg</p>
+                    <span class="gel-window__buttons" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <div class="gel-window__body">
+                    <figure class="polaroid">
+                        <span class="deco deco--tape deco--blue" aria-hidden="true"></span>
+
+                        <!-- ESPAÇO DA FOTO.
+                             Quando escolher a foto, salve em img/amanda.jpg e SUBSTITUA
+                             a <div class="polaroid__photo ..."> inteira por esta linha:
+                             <img class="polaroid__photo" src="img/amanda.jpg" alt="Foto da Amanda"> -->
+                             <img class="polaroid__photo" src="img/amanda.jpg" alt="Foto da Amanda">
+
+                        <figcaption class="polaroid__caption">amanda ♡</figcaption>
+                        <span class="deco deco--heart deco--pink" aria-hidden="true"></span>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- Apresentação rápida -->
+            <section class="profile-card" aria-labelledby="perfil-titulo">
+                <h2 class="widget-title" id="perfil-titulo">Olá, visitante!</h2>
+                <p>Você está no meu pequeno espaço na internet. Fica à vontade por aqui!</p>
+                <p class="profile-card__role">estudante de Ciência da Computação</p>
+                <p class="status-pill status-pill--small">
+                    <span class="status-pill__dot" aria-hidden="true"></span>
+                    online
+                </p>
+            </section>
+
+            <!-- Curiosidades (só coisas do briefing) -->
+            <section class="widget widget--facts" aria-labelledby="curiosidades-titulo">
+                <h2 class="widget-title" id="curiosidades-titulo">pequenas curiosidades</h2>
+                <ul class="fact-list">
+                    <li>Minha cor favorita é lilás.</li>
+                    <li>Minha estação favorita é o outono.</li>
+                    <li>Me interesso por tecnologia desde criança.</li>
+                    <li>Meu gosto musical é bem eclético.</li>
+                    <li>Estou aprendendo italiano por conta própria.</li>
+                </ul>
+            </section>
+
+        </aside>
+
+
+
+        <!-- ============ ZONA CENTRAL: AS FOLHAS ============ -->
+
+        <main class="col col--center" id="conteudo">
+
+
+            <!-- ---------- INÍCIO: papel de caderno pautado ---------- -->
+            <section class="sheet sheet--notebook" id="inicio" aria-labelledby="inicio-titulo">
+
+                <span class="deco deco--tape deco--pink" aria-hidden="true"></span>
+                <span class="deco deco--flower" aria-hidden="true"></span>
+                <span class="deco deco--sparkle deco--s1" aria-hidden="true"></span>
+
+                <p class="label">welcome</p>
+                <h2 class="sheet__title" id="inicio-titulo">Este é o meu cantinho ♡</h2>
+
+                <p>
+                    Seja bem-vindo(a) ao meu pequeno espaço na internet! Aqui eu guardo
+                    o que eu gosto, o que estou aprendendo e as pequenas coisas que fazem
+                    parte de mim.
+                </p>
+
+                <p>
+                    Sou estudante de Ciência da Computação e me interesso por tecnologia
+                    desde a infância, mas por aqui também tem livros, música, jogos,
+                    doramas e animes. Fica à vontade para explorar!
+                </p>
+
+                <!-- Post-it com frase em inglês (decorativa) -->
+                <p class="sticky-note">
+                    this is my little space ♡
+                </p>
+
+                <a class="gel-button" href="#sobre">Conheça um pouquinho de mim ♡</a>
+
+            </section>
+
+
+            <!-- ---------- SOBRE MIM: página de diário ---------- -->
+            <section class="sheet sheet--diary" id="sobre" aria-labelledby="sobre-titulo">
+
+                <span class="deco deco--tape deco--yellow" aria-hidden="true"></span>
+                <span class="deco deco--butterfly" aria-hidden="true"></span>
+
+                <p class="label">quem está por trás da tela?</p>
+                <h2 class="sheet__title" id="sobre-titulo">Sobre mim</h2>
+
+                <p>
+                    Sou estudante de Ciência da Computação e tenho interesse por
+                    programação e tecnologia desde a infância. Gosto de aprender
+                    coisas novas.
+                </p>
+
+                <p>
+                    Sou curiosa, observadora e um pouco reservada, mas consigo me
+                    comunicar bem. Tenho também um lado nostálgico: gosto de guardar
+                    referências, lembranças e pequenas coisas que fazem parte da minha
+                    personalidade. Este site é um pouco disso tudo.
+                </p>
+
+                <!-- Ficha de perfil estilo Y2K -->
+                <dl class="id-card">
+                    <div><dt>curso</dt><dd>Ciência da Computação</dd></div>
+                    <div><dt>cor favorita</dt><dd>lilás</dd></div>
+                    <div><dt>estação favorita</dt><dd>outono</dd></div>
+                    <div><dt>idiomas</dt><dd>português, inglês e italiano (aprendendo)</dd></div>
+                </dl>
+
+                <!-- Ingressos / etiquetas de personalidade -->
+                <h3 class="sheet__subtitle">Um pouquinho de mim</h3>
+                <ul class="tickets">
+                    <li>curiosa</li>
+                    <li>observadora</li>
+                    <li>um pouco reservada</li>
+                    <li>comunicativa</li>
+                    <li>nostálgica</li>
+                    <li>sempre aprendendo</li>
+                </ul>
+
+            </section>
+
+
+            <!-- ---------- MINHA TRAJETÓRIA: caderno com abas ---------- -->
+            <section class="sheet sheet--binder" id="trajetoria" aria-labelledby="trajetoria-titulo">
+
+                <span class="deco deco--tape deco--blue" aria-hidden="true"></span>
+                <span class="deco deco--star deco--chrome" aria-hidden="true"></span>
+
+                <p class="label">aprendizados e descobertas</p>
+                <h2 class="sheet__title" id="trajetoria-titulo">Minha trajetória</h2>
+
+                <p>
+                    Sou estudante de Ciência da Computação e estou explorando o que a
+                    área tem a oferecer. Ainda não defini uma especialização: estou
+                    conhecendo as possibilidades profissionais.
+                </p>
+
+                <!-- Linguagens e assuntos: cartela de adesivos -->
+                <div class="binder-tab binder-tab--pink">
+                    <h3 class="sheet__subtitle">O que tenho estudado</h3>
+                    <ul class="sticker-sheet">
+                        <li>Python</li>
+                        <li>C</li>
+                        <li>JavaScript</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>Lógica de programação</li>
+                        <li>Algoritmos</li>
+                        <li>SQL</li>
+                        <li>Fundamentos de Inteligência Artificial</li>
+                    </ul>
+                </div>
+
+                <!-- Áreas de interesse: mapa de constelação.
+                     As linhas que ligam as estrelas serão desenhadas no CSS/SVG. -->
+                <div class="binder-tab binder-tab--lilac">
+                    <h3 class="sheet__subtitle">Áreas que me interessam</h3>
+                    <ul class="constellation">
+                        <li>Desenvolvimento de software</li>
+                        <li>Engenharia de software</li>
+                        <li>Engenharia de dados</li>
+                        <li>Cibersegurança</li>
+                        <li>Inteligência Artificial</li>
+                    </ul>
+                    <p class="sticky-note sticky-note--blue">
+                        ainda explorando ✧ sem especialização definida
+                    </p>
+                </div>
+
+                <!-- Ferramentas: badges estilo 88x31 de site antigo -->
+                <div class="binder-tab binder-tab--blue">
+                    <h3 class="sheet__subtitle">Ferramentas que utilizo</h3>
+                    <ul class="badge-wall">
+                        <li class="badge">Visual Studio Code</li>
+                        <li class="badge">GitHub</li>
+                        <li class="badge">Geany</li>
+                        <li class="badge">Google Colab</li>
+                    </ul>
+                </div>
+
+                <!-- Idiomas: barras glossy (preenchimento definido no CSS pela classe) -->
+                <div class="binder-tab binder-tab--yellow">
+                    <h3 class="sheet__subtitle">Idiomas</h3>
+                    <ul class="language-list">
+                        <li class="language">
+                            <p class="language__name">Português <span>nativo</span></p>
+                            <div class="meter meter--native" role="img" aria-label="Português: nativo"></div>
+                        </li>
+                        <li class="language">
+                            <p class="language__name">Inglês <span>intermediário-avançado/avançado (aprox. B2/C1)</span></p>
+                            <div class="meter meter--advanced" role="img" aria-label="Inglês: nível aproximado B2 a C1"></div>
+                            <p class="language__note">
+                                Formação em curso de inglês pelo Centro Interescolar de
+                                Línguas de Sobradinho.
+                            </p>
+                        </li>
+                        <li class="language">
+                            <p class="language__name">Italiano <span>aprendendo por conta própria</span></p>
+                            <div class="meter meter--learning" role="img" aria-label="Italiano: em aprendizado"></div>
+                        </li>
+                    </ul>
+                </div>
+
+            </section>
+
+
+            <!-- ---------- MEU UNIVERSO: mural de recortes ---------- -->
+            <section class="sheet sheet--board" id="universo" aria-labelledby="universo-titulo">
+
+                <span class="deco deco--tape deco--lilac" aria-hidden="true"></span>
+                <span class="deco deco--bow" aria-hidden="true"></span>
+
+                <p class="label">coisas que fazem parte de mim</p>
+                <h2 class="sheet__title" id="universo-titulo">Meu universo</h2>
+
+                <p>Um mural com os meus interesses fora das telas de código (e dentro delas também).</p>
+
+                <!-- Cada "clip" é um recorte do mural, com formato próprio no CSS -->
+                <div class="board">
+
+                    <!-- Livros -->
+                    <article class="clip clip--books">
+                        <h3 class="clip__title">Livros</h3>
+                        <span class="book-spine" aria-hidden="true"><span>Fazendo Meu Filme</span></span>
+                        <p>Gosto de romances, fantasia e distopias.</p>
+                        <p>Meu livro favorito é <em>Fazendo Meu Filme</em>, de Paula Pimenta.</p>
+                    </article>
+
+                    <!-- Doramas e animes -->
+                    <article class="clip clip--shows">
+                        <h3 class="clip__title">Doramas e animes</h3>
+                        <p>
+                            Gosto de assistir doramas e animes, especialmente animes
+                            do gênero shoujo.
+                        </p>
+                        <span class="clip__tag">shoujo ♡</span>
+                    </article>
+
+                    <!-- Jogos -->
+                    <article class="clip clip--games">
+                        <h3 class="clip__title">Jogos</h3>
+                        <span class="deco deco--pixel-pad" aria-hidden="true"></span>
+                        <p>Gosto de jogos de computador e de PlayStation 5.</p>
+                    </article>
+
+                    <!-- Música -->
+                    <article class="clip clip--music">
+                        <h3 class="clip__title">Música</h3>
+                        <p>Meu gosto musical é bastante eclético.</p>
+
+                        <ul class="genre-stamps">
+                            <li>Pop</li>
+                            <li>K-pop</li>
+                            <li>Música gospel</li>
+                        </ul>
+
+                        <!-- Janelinha 2: playlist dos artistas (tracklist) -->
+                        <section class="gel-window gel-window--player" aria-labelledby="playlist-titulo">
+                            <div class="gel-window__bar">
+                                <p class="gel-window__title" id="playlist-titulo">artistas.mp3</p>
+                                <span class="gel-window__buttons" aria-hidden="true"><i></i><i></i><i></i></span>
+                            </div>
+                            <div class="gel-window__body">
+                                <p class="player__label">alguns artistas e grupos de que gosto</p>
+                                <ol class="tracklist">
+                                    <li>Tame Impala</li>
+                                    <li>The Neighbourhood</li>
+                                    <li>Cigarettes After Sex</li>
+                                    <li>Lana Del Rey</li>
+                                    <li>Olivia Rodrigo</li>
+                                    <li>BTS</li>
+                                    <li>NewJeans</li>
+                                </ol>
+                                <!-- Controles do player: só enfeite, não tocam nada -->
+                                <div class="player__controls" aria-hidden="true">
+                                    <span>⏮</span><span>▶</span><span>⏭</span>
+                                    <span class="player__bar"></span>
+                                </div>
+                            </div>
+                        </section>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ---------- CONTATO: carta + popup de mensagem ---------- -->
+            <section class="sheet sheet--letter" id="contato" aria-labelledby="contato-titulo">
+
+                <span class="deco deco--stamp deco--pink" aria-hidden="true"></span>
+                <span class="deco deco--stamp deco--blue" aria-hidden="true"></span>
+
+                <p class="label">encontre-me pela internet</p>
+                <h2 class="sheet__title" id="contato-titulo">Vamos conversar?</h2>
+
+                <!-- Janelinha 3: popup "nova mensagem" -->
+                <section class="gel-window gel-window--message" aria-label="Formas de contato">
+                    <div class="gel-window__bar">
+                        <p class="gel-window__title">nova mensagem ♡</p>
+                        <span class="gel-window__buttons" aria-hidden="true"><i></i><i></i><i></i></span>
+                    </div>
+                    <div class="gel-window__body">
+                        <p>
+                            Obrigada por visitar o meu cantinho! Se quiser trocar uma ideia,
+                            me encontra por aqui:
+                        </p>
+
+                        <!-- Links reais. target="_blank" abre em nova aba; rel="noopener noreferrer" é a boa prática de segurança. -->
+                        <ul class="contact-list">
+                            <li>
+                                <a class="gel-button gel-button--github" href="https://github.com/amandanr-dev" target="_blank" rel="noopener noreferrer">
+                                    GitHub <span aria-hidden="true">↗</span>
+                                    <span class="visually-hidden">(abre em nova aba)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="gel-button gel-button--linkedin" href="https://www.linkedin.com/in/amanda-nunes-53784242b/" target="_blank" rel="noopener noreferrer">
+                                    LinkedIn <span aria-hidden="true">↗</span>
+                                    <span class="visually-hidden">(abre em nova aba)</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="gel-button gel-button--mail" href="mailto:mundokawaii8420@gmail.com">
+                                    E-mail <span aria-hidden="true">✉</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- ============ ZONA DIREITA: WIDGETS ============ -->
+
+        <aside class="col col--right" aria-label="Widgets do site">
+
+            <!-- Atualmente: lista estilo to-do (caixinhas só visuais, nada marcado como concluído) -->
+            <section class="widget widget--now" aria-labelledby="atualmente-titulo">
+                <h2 class="widget-title" id="atualmente-titulo">atualmente</h2>
+                <ul class="todo">
+                    <li><span class="todo__box" aria-hidden="true"></span> <strong>Estudando:</strong> Ciência da Computação</li>
+                    <li><span class="todo__box" aria-hidden="true"></span> <strong>Explorando:</strong> programação e tecnologia</li>
+                    <li><span class="todo__box" aria-hidden="true"></span> <strong>Aprendendo:</strong> italiano</li>
+                </ul>
+            </section>
+
+            <!-- Janelinha 4: update log (bloco de notas) -->
+            <section class="gel-window gel-window--notepad" aria-labelledby="log-titulo">
+                <div class="gel-window__bar">
+                    <p class="gel-window__title" id="log-titulo">novidades.txt</p>
+                    <span class="gel-window__buttons" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <div class="gel-window__body">
+                    <!-- Para adicionar uma novidade, copie um <li> e coloque no TOPO da lista -->
+                    <ul class="update-log">
+                        <li>
+                            <time datetime="2026-11-25">25.11.2026</time>
+                            <p>Começou a segunda versão do Amanda's Space ♡</p>
+                        </li>
+                        <li>
+                            <time class="update-log__soon">em breve</time>
+                            <p>Minha foto e o contador de visitantes.</p>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Selos / mini banners -->
+            <section class="widget widget--badges" aria-labelledby="selos-titulo">
+                <h2 class="widget-title" id="selos-titulo">selos</h2>
+                <ul class="mini-banners">
+                    <li class="mini-banner mini-banner--one">my little corner</li>
+                    <li class="mini-banner mini-banner--two">made with love ♡</li>
+                    <li class="mini-banner mini-banner--three">✧ online ✧</li>
+                </ul>
+            </section>
+
+            <!-- Contador de visitantes: espaço reservado para o futuro -->
+            <section class="widget widget--counter" aria-labelledby="contador-titulo">
+                <h2 class="widget-title" id="contador-titulo">visitantes</h2>
+                <p class="counter"><span class="counter__digits" id="contador-visitantes">------</span></p>
+                <p class="counter__note">contador em breve ♡</p>
+            </section>
+
+        </aside>
+
+    </div>
+
+
+
+    <!-- ============ RODAPÉ ============ -->
+
+    <footer class="site-footer">
+
+        <!-- Faixa xadrez decorativa -->
+        <div class="checker-strip" aria-hidden="true"></div>
+
+        <div class="site-footer__inner">
+            <span class="deco deco--butterfly" aria-hidden="true"></span>
+            <span class="deco deco--sparkle deco--s1" aria-hidden="true"></span>
+
+            <p class="site-footer__love">Made with love ♡</p>
+            <p>Obrigada pela visita! Volte sempre.</p>
+            <p class="site-footer__small">Amanda's Space © 2026 · feito com carinho, um pedacinho de código por vez</p>
+            <p class="site-footer__symbols" aria-hidden="true">✧ ⋆｡˚ ☁︎ ˚｡⋆ ✧</p>
+        </div>
+
+    </footer>
+
+    <!-- Botão flutuante de voltar ao topo (na Etapa 4 o JavaScript mostra/esconde ele ao rolar) -->
+    <a class="to-top" href="#topo" aria-label="Voltar ao topo">
+        <span aria-hidden="true">↑</span>
+    </a>
+
+</body>
+
+</html>
